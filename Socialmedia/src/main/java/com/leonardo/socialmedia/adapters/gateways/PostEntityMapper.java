@@ -1,4 +1,26 @@
 package com.leonardo.socialmedia.adapters.gateways;
 
+import com.leonardo.socialmedia.adapters.persistence.PostJpaEntity;
+import com.leonardo.socialmedia.domain.models.Post;
+import org.springframework.stereotype.Component;
+
+@Component
 public class PostEntityMapper {
+
+    public PostJpaEntity fromDomain(Post post) {
+        return PostJpaEntity.builder()
+                .id(post.getId())
+                .title(post.getTitle())
+                .body(post.getBody())
+                .timestamp(post.getTimestamp())
+                .build();
+    }
+
+    public Post toDomain(PostJpaEntity entity) {
+        return new Post(
+                entity.getTitle(),
+                entity.getBody(),
+                entity.getUserId()
+        );
+    }
 }
