@@ -12,7 +12,6 @@ import java.util.List;
 public class UserRepoJpaImpl implements IUserGateway {
 
     private final IUserRepoJpa jpaRepository;
-    private final IUserRepoNeo4j neo4jRepository;
 
     private final UserEntityMapper mapper;
 
@@ -20,7 +19,6 @@ public class UserRepoJpaImpl implements IUserGateway {
                            IUserRepoNeo4j neo4jRepository) {
         this.jpaRepository = jpaRepository;
         this.mapper = mapper;
-        this.neo4jRepository = neo4jRepository;
     }
 
     @Override
@@ -31,15 +29,5 @@ public class UserRepoJpaImpl implements IUserGateway {
     @Override
     public User getById(Long id) {
         return mapper.toDomain(jpaRepository.findById(id).orElseThrow(EntityNotFoundException::new));
-    }
-
-    @Override
-    public User addFriend(Long newFriendId) {
-        return null;
-    }
-
-    @Override
-    public User getUserByPostId(Long id) {
-        return null;
     }
 }

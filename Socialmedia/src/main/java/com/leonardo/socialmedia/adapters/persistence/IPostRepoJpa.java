@@ -6,4 +6,5 @@ import java.util.List;
 
 public interface IPostRepoJpa extends CrudRepository<PostJpaEntity, Long> {
     List<PostJpaEntity> findAll();
+    List<PostJpaEntity> findAllByUserId(Long userId);
 }

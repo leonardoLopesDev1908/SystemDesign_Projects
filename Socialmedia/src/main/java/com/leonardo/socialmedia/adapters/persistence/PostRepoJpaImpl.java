@@ -32,8 +32,8 @@ public class PostRepoJpaImpl implements IPostGateway {
 
     @Override
     public List<Post> getAllByUserId(Long id) {
-        List<PostJpaEntity> entities = repository.findAll();
-        return entities.stream()
+        List<PostJpaEntity> posts = repository.findAllByUserId(id);
+        return posts.stream()
                 .map(mapper::toDomain)
                 .toList();
     }
