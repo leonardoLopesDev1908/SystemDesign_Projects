@@ -1,4 +1,7 @@
 package com.leonardo.socialmedia.adapters.gateways;
 
-public class PostResponseDTO {
-}
+public record PostResponseDTO(
+        String title,
+        String body,
+        String timestamp
+){}

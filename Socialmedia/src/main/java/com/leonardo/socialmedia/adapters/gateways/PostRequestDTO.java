@@ -1,4 +1,7 @@
 package com.leonardo.socialmedia.adapters.gateways;
 
-public class PostRequestDTO {
-}
+public record PostRequestDTO(
+        String title,
+        String body,
+        Long userId
+) {}

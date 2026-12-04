@@ -5,7 +5,7 @@ import com.leonardo.socialmedia.domain.models.User;
 import org.springframework.stereotype.Component;
 
 @Component
-public class UserEntityMapper {
+public class UserMapper {
 
     public UserJpaEntity fromDomain(User user) {
         return UserJpaEntity.builder()
@@ -18,6 +18,19 @@ public class UserEntityMapper {
         return new User(
           entity.getId(),
           entity.getUsername()
+        );
+    }
+
+    public User dtoToDomain(UserRequestDTO dto) {
+        return new User(
+                0L,
+                dto.username()
+        );
+    }
+
+    public UserResponseDTO domainToDto(User user) {
+        return new UserResponseDTO(
+                user.getUsername()
         );
     }
 }

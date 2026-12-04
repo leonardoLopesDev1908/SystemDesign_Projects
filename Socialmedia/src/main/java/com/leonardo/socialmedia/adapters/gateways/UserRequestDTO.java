@@ -1,4 +1,5 @@
 package com.leonardo.socialmedia.adapters.gateways;
 
-public class UserRequestDTO {
-}
+public record UserRequestDTO(
+    String username
+) {}

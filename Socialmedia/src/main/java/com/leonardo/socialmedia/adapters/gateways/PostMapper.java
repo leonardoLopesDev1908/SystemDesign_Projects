@@ -4,8 +4,10 @@ import com.leonardo.socialmedia.adapters.persistence.PostJpaEntity;
 import com.leonardo.socialmedia.domain.models.Post;
 import org.springframework.stereotype.Component;
 
+import java.time.LocalDateTime;
+
 @Component
-public class PostEntityMapper {
+public class PostMapper {
 
     public PostJpaEntity fromDomain(Post post) {
         return PostJpaEntity.builder()
@@ -22,5 +24,17 @@ public class PostEntityMapper {
                 entity.getBody(),
                 entity.getUserId()
         );
+    }
+
+    public PostResponseDTO domainToDto(Post post) {
+        return new PostResponseDTO(
+                post.getTitle(),
+                post.getBody(),
+                post.getTimestamp().toString()
+        );
+    }
+
+    public Post dtoToDomain(PostRequestDTO dto) {
+        return new Post(dto.title(), dto.body(), dto.userId());
     }
 }

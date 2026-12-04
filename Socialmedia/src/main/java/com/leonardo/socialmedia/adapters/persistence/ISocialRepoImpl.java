@@ -1,10 +1,8 @@
 package com.leonardo.socialmedia.adapters.persistence;
 
-import com.leonardo.socialmedia.adapters.gateways.PostEntityMapper;
-import com.leonardo.socialmedia.adapters.gateways.UserEntityMapper;
+import com.leonardo.socialmedia.adapters.gateways.PostMapper;
+import com.leonardo.socialmedia.adapters.gateways.UserMapper;
 import com.leonardo.socialmedia.application.gateway.ISocialGateway;
-import com.leonardo.socialmedia.domain.models.Post;
-import com.leonardo.socialmedia.domain.models.User;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.stereotype.Repository;
 
@@ -19,11 +17,11 @@ public class ISocialRepoImpl implements ISocialGateway {
     private IPostRepoNeo4j postRepository;
     private IUserRepoNeo4j userRepository;
 
-    private UserEntityMapper userMapper;
-    private PostEntityMapper postMapper;
+    private UserMapper userMapper;
+    private PostMapper postMapper;
 
     public ISocialRepoImpl(IPostRepoNeo4j postRepository, IUserRepoNeo4j userRepository,
-                           UserEntityMapper userMapper, PostEntityMapper postMapper) {
+                           UserMapper userMapper, PostMapper postMapper) {
         this.postRepository = postRepository;
         this.userRepository = userRepository;
         this.userMapper = userMapper;

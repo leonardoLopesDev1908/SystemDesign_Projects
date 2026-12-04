@@ -1,6 +1,6 @@
 package com.leonardo.socialmedia.adapters.persistence;
 
-import com.leonardo.socialmedia.adapters.gateways.PostEntityMapper;
+import com.leonardo.socialmedia.adapters.gateways.PostMapper;
 import com.leonardo.socialmedia.application.gateway.IPostGateway;
 import com.leonardo.socialmedia.domain.models.Post;
 import jakarta.persistence.EntityNotFoundException;
@@ -12,9 +12,9 @@ import java.util.List;
 public class PostRepoJpaImpl implements IPostGateway {
 
     private final IPostRepoJpa repository;
-    private final PostEntityMapper mapper;
+    private final PostMapper mapper;
 
-    public PostRepoJpaImpl(IPostRepoJpa repository, PostEntityMapper mapper) {
+    public PostRepoJpaImpl(IPostRepoJpa repository, PostMapper mapper) {
         this.repository = repository;
         this.mapper = mapper;
     }
