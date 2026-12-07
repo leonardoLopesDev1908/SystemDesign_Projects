@@ -65,12 +65,6 @@ services:
       - "7474:7474"
       - "7687:7687"
 
-    volumes:
-      - neo4j_data:/data
-      - neo4j_logs:/logs
-      - neo4j_conf:/conf
-      - neo4j_plugins:/plugins
-
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider localhost:7474 || exit 1"]
 
@@ -87,12 +81,6 @@ services:
       - "7475:7474"
       - "7688:7687"
 
-    volumes:
-      - neo4j2_data:/data
-      - neo4j2_logs:/logs
-      - neo4j2_conf:/conf
-      - neo4j2_plugins:/plugins
-
   replica2_neo4j:
     image: neo4j:latest
     depends_on:
@@ -104,12 +92,6 @@ services:
     ports:
       - "7476:7474"
       - "7689:7687"
-
-    volumes:
-      - neo4j3_data:/data
-      - neo4j3_logs:/logs
-      - neo4j3_conf:/conf
-      - neo4j3_plugins:/plugins
 
   redis:
     container_name: social_media_redis
@@ -127,18 +109,5 @@ volumes:
   db-psql-data:
   db_replica1_psql:
   db_replica2_psql:
-
-  neo4j_data:
-  neo4j_logs:
-  neo4j_conf:
-  neo4j_plugins:
-  neo4j2_data:
-  neo4j2_logs:
-  neo4j2_conf:
-  neo4j2_plugins:
-  neo4j3_data:
-  neo4j3_logs:
-  neo4j3_conf:
-  neo4j3_plugins:
 
   cache-data:

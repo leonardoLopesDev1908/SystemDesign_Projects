@@ -3,14 +3,16 @@ package com.leonardo.socialmedia.application.usecases;
 import com.leonardo.socialmedia.application.gateway.IPostGateway;
 import com.leonardo.socialmedia.domain.models.Post;
 
-public class ToPostUC {
+import java.util.List;
+
+public class GetAllUserPostsUC {
     private IPostGateway gateway;
 
-    public ToPostUC(IPostGateway gateway){
+    public GetAllUserPostsUC(IPostGateway gateway){
         this.gateway = gateway;
     }
 
-    public Post execute(Post post) {
-        return gateway.post(post);
+    public List<Post> execute(Long userId){
+        return gateway.getAllByUserId(userId);
     }
 }

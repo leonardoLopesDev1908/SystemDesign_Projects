@@ -23,7 +23,7 @@ public class UserMapper {
 
     public User dtoToDomain(UserRequestDTO dto) {
         return new User(
-                0L,
+                null,
                 dto.username()
         );
     }

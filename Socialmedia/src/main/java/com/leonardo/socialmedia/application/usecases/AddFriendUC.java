@@ -11,7 +11,7 @@ public class AddFriendUC {
         this.gateway = gateway;
     }
 
-    public void execute(Long id, Long userId){
-        gateway.addFriend(id, userId);
+    public void execute(Long friendId, Long userId){
+        gateway.addFriend(friendId, userId);
     }
 }
