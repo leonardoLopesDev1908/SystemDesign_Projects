@@ -4,6 +4,7 @@ import com.leonardo.socialmedia.adapters.gateways.UserMapper;
 import com.leonardo.socialmedia.application.gateway.IUserGateway;
 import com.leonardo.socialmedia.domain.models.User;
 import jakarta.persistence.EntityNotFoundException;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Repository;
 
 @Repository
@@ -25,6 +26,7 @@ public class UserRepoJpaImpl implements IUserGateway {
     }
 
     @Override
+    @Cacheable(value = "user")
     public User getById(Long id) {
         return mapper.toDomain(jpaRepository.findById(id).orElseThrow(EntityNotFoundException::new));
     }

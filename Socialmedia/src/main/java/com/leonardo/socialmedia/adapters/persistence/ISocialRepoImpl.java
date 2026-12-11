@@ -4,6 +4,7 @@ import com.leonardo.socialmedia.adapters.gateways.PostMapper;
 import com.leonardo.socialmedia.adapters.gateways.UserMapper;
 import com.leonardo.socialmedia.application.gateway.ISocialGateway;
 import jakarta.persistence.EntityNotFoundException;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Repository;
 
 import java.util.Collection;
@@ -48,6 +49,7 @@ public class ISocialRepoImpl implements ISocialGateway {
     }
 
     @Override
+    @Cacheable(value = "friends")
     public List<Long> getFriendsFirstKind(Long userId) {
         UserGraphEntity user = userRepository.findById(userId).orElseThrow(EntityNotFoundException::new);
 
@@ -57,6 +59,7 @@ public class ISocialRepoImpl implements ISocialGateway {
     }
 
     @Override
+    @Cacheable(value = "friends")
     public Set<Long> getFriendsSecondsKind(Long userId) {
         UserGraphEntity user = userRepository.findById(userId).orElseThrow(EntityNotFoundException::new);
 
@@ -69,6 +72,7 @@ public class ISocialRepoImpl implements ISocialGateway {
     }
 
     @Override
+    @Cacheable(value = "friends")
     public Set<Long> getFriendsThirdPlusKind(Long userId) {
         UserGraphEntity user = userRepository.findById(userId).orElseThrow(EntityNotFoundException::new);
 

@@ -1,61 +1,62 @@
 services:
-  primary_psql:
+
+  pg-primary:
     container_name: social_media_db
-    image: postgres:latest
+    image: postgres:16
     environment:
       POSTGRES_USER: ${POSTGRES_USERNAME}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
       POSTGRES_DB: ${POSTGRES_DATABASE}
-
-    command: |
-      postgres
-      -c wal_level=replica
-      -c hot_standby=on
-      -c max_wal_senders=5
-      -c max_replication_slots=5
-      -c hot_standby_feedback=on
-
+      REPL_PASSWORD: ${REPL_PASSWORD}
+    command: ["postgres", "-c", "config_file=/etc/postgresql/postgresql.conf"]
     ports:
       - "5432:5432"
-
     volumes:
-      - db-psql-data:/var/lib/postgresql/data
-      - ./init-primary.sh:/docker-entrypoint-initdb.d/init-primary.sh # Initialization script
-
+      - db_primary_data:/var/lib/postgresql/data
+      - ./postgres/conf/postgresql.conf:/etc/postgresql/postgresql.conf:ro
+      - ./postgres/conf/pg_hba.conf:/etc/postgresql/pg_hba.conf:ro
+      - ./postgres/scripts/init-primary.sh:/docker-entrypoint-initdb.d/init-primary.sh:ro
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres"] # Check if PostgreSQL is ready
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
 
-  replica1_psql:
-    image: postgres:latest
+  pg-replica-1:
+    image: postgres:16
     depends_on:
-      primary_psql:
+      pg-primary:
         condition: service_healthy
-
+    environment:
+      REPL_PASSWORD: ${REPL_PASSWORD}
+      REPL_SLOT: replication_slot_1
+    entrypoint: ["bash", "/scripts/replica-entrypoint.sh"]
     ports:
       - "5433:5432"
-
-    environment:
-      POSTGRES_USER: ${POSTGRES_USERNAME}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
-
     volumes:
-    - db_replica1_psql:/var/lib/postgresql/data
+      - db_replica1_data:/var/lib/postgresql/data
+      - ./postgres/conf/postgresql.conf:/etc/postgresql/postgresql.conf:ro
+      - ./postgres/conf/pg_hba.conf:/etc/postgresql/pg_hba.conf:ro
+      - ./postgres/scripts/replica-entrypoint.sh:/scripts/replica-entrypoint.sh:ro
 
-  replica2_psql:
-    image: postgres:latest
+  pg-replica-2:
+    image: postgres:16
     depends_on:
-      primary_psql:
+      pg-primary:
         condition: service_healthy
+    environment:
+      REPL_PASSWORD: ${REPL_PASSWORD}
+      REPL_SLOT: replication_slot_2
+    entrypoint: ["bash", "/scripts/replica-entrypoint.sh"]
     ports:
       - "5434:5432"
-    environment:
-      POSTGRES_USER: ${POSTGRES_USERNAME}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
-
     volumes:
-      - db_replica2_psql:/var/lib/postgresql/data
+      - db_replica2_data:/var/lib/postgresql/data
+      - ./postgres/conf/postgresql.conf:/etc/postgresql/postgresql.conf:ro
+      - ./postgres/conf/pg_hba.conf:/etc/postgresql/pg_hba.conf:ro
+      - ./postgres/scripts/replica-entrypoint.sh:/scripts/replica-entrypoint.sh:ro
 
-  primary_neo4j:
+  neo4j:
     container_name: graph_db
     image: neo4j:latest
     environment:
@@ -65,36 +66,17 @@ services:
       - "7474:7474"
       - "7687:7687"
 
+    volumes:
+      - neo4j_data:/data
+      - neo4j_logs:/logs
+      - neo4j_conf:/conf
+      - neo4j_plugins:/plugins
+
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider localhost:7474 || exit 1"]
 
-  replica1_neo4j:
-    image: neo4j:latest
-    depends_on:
-      primary_neo4j:
-        condition: service_healthy
-
-    environment:
-      NEO4J_AUTH: neo4j/${NEO4J_PASSWORD}
-
-    ports:
-      - "7475:7474"
-      - "7688:7687"
-
-  replica2_neo4j:
-    image: neo4j:latest
-    depends_on:
-      primary_neo4j:
-        condition: service_healthy
-    environment:
-      NEO4J_AUTH: neo4j/${NEO4J_PASSWORD}
-
-    ports:
-      - "7476:7474"
-      - "7689:7687"
-
-  redis:
-    container_name: social_media_redis
+  psql-redis:
+    container_name: psql_cache
     image: redis:latest
 
     environment:
@@ -103,11 +85,29 @@ services:
     ports:
       - "6379:6379"
     volumes:
-      - cache-data:/data
+      - cache-psql:/data
+
+  neo4j-redis:
+    container_name: graph_cache
+    image: redis:latest
+
+    environment:
+      REDIS_ARGS: "--requirepass ${REDIS_PASSWORD} --appendonly yes"
+
+    ports:
+      - "6380:6379"
+    volumes:
+      - cache-graph:/data
 
 volumes:
-  db-psql-data:
-  db_replica1_psql:
-  db_replica2_psql:
+  db_primary_data:
+  db_replica1_data:
+  db_replica2_data:
 
-  cache-data:
+  neo4j_data:
+  neo4j_logs:
+  neo4j_conf:
+  neo4j_plugins:
+
+  cache-psql:
+  cache-graph:

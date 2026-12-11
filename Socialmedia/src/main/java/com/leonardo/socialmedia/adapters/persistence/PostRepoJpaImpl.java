@@ -4,6 +4,7 @@ import com.leonardo.socialmedia.adapters.gateways.PostMapper;
 import com.leonardo.socialmedia.application.gateway.IPostGateway;
 import com.leonardo.socialmedia.domain.models.Post;
 import jakarta.persistence.EntityNotFoundException;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -26,11 +27,13 @@ public class PostRepoJpaImpl implements IPostGateway {
     }
 
     @Override
+    @Cacheable(value = "post")
     public Post getById(Long id) {
         return mapper.toDomain(repository.findById(id).orElseThrow(EntityNotFoundException::new));
     }
 
     @Override
+    @Cacheable(value = "post")
     public List<Post> getAllByUserId(Long id) {
         List<PostJpaEntity> posts = repository.findAllByUserId(id);
         return posts.stream()
