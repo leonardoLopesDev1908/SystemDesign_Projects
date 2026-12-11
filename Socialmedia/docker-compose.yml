@@ -99,6 +99,8 @@ services:
     volumes:
       - cache-graph:/data
 
+#https://redis.io/tutorials/operate/orchestration/docker/
+
 volumes:
   db_primary_data:
   db_replica1_data:

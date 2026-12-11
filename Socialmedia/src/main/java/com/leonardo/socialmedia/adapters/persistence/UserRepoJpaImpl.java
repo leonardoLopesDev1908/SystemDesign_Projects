@@ -26,7 +26,7 @@ public class UserRepoJpaImpl implements IUserGateway {
     }
 
     @Override
-    @Cacheable(value = "user")
+    @Cacheable(value = "psql:user:first", key = "#userId", cacheManager = "psqlCacheManager")
     public User getById(Long id) {
         return mapper.toDomain(jpaRepository.findById(id).orElseThrow(EntityNotFoundException::new));
     }

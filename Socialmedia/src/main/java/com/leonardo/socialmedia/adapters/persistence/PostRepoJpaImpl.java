@@ -27,13 +27,13 @@ public class PostRepoJpaImpl implements IPostGateway {
     }
 
     @Override
-    @Cacheable(value = "post")
+    @Cacheable(value = "psql:post:first", key = "#postId", cacheManager = "psqlCacheManager")
     public Post getById(Long id) {
         return mapper.toDomain(repository.findById(id).orElseThrow(EntityNotFoundException::new));
     }
 
     @Override
-    @Cacheable(value = "post")
+    @Cacheable(value = "psql:post:second", key = "#userId", cacheManager = "psqlCacheManager")
     public List<Post> getAllByUserId(Long id) {
         List<PostJpaEntity> posts = repository.findAllByUserId(id);
         return posts.stream()
