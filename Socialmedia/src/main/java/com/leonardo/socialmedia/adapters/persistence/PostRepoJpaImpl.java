@@ -7,6 +7,7 @@ import jakarta.persistence.EntityNotFoundException;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Repository;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Repository
@@ -22,6 +23,7 @@ public class PostRepoJpaImpl implements IPostGateway {
 
     @Override
     public Post post(Post postToSave) {
+        postToSave.setTimestamp(LocalDateTime.now());
         PostJpaEntity savedPost = repository.save(mapper.fromDomain(postToSave));
         return mapper.toDomain(savedPost);
     }

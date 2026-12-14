@@ -19,14 +19,17 @@ public class PostMapper {
     }
 
     public Post toDomain(PostJpaEntity entity) {
-        return new Post(
+        Post post = new Post(
                 entity.getTitle(),
                 entity.getBody(),
                 entity.getUserId()
         );
+        post.setTimestamp(entity.getTimestamp());
+        return post;
     }
 
     public PostResponseDTO domainToDto(Post post) {
+
         return new PostResponseDTO(
                 post.getTitle(),
                 post.getBody(),

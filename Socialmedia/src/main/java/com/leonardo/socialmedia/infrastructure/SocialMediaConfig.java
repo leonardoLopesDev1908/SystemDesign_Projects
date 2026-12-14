@@ -24,8 +24,8 @@ public class SocialMediaConfig {
     GetPostUC getPostUC(IPostGateway gateway) { return new GetPostUC(gateway); }
 
     @Bean
-    PostUC postUC(IPostGateway gateway) { return new PostUC(gateway); }
+    PostUC postUC(IPostGateway gateway, ISocialGateway socialGateway) { return new PostUC(gateway, socialGateway); }
 
     @Bean
-    SaveUserUC saveUserUC(IUserGateway gateway) { return new SaveUserUC(gateway); }
+    SaveUserUC saveUserUC(IUserGateway gateway, ISocialGateway socialGateway) { return new SaveUserUC(gateway, socialGateway); }
 }

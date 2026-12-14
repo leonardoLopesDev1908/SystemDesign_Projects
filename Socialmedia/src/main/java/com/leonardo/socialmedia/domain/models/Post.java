@@ -34,4 +34,8 @@ public class Post {
     public Long getUserId() {
         return userId;
     }
+
+    public void setTimestamp(LocalDateTime time) {
+        this.timestamp = time;
+    }
 }

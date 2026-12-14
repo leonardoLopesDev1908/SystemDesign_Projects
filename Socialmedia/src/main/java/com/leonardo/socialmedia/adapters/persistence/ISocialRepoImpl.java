@@ -30,6 +30,11 @@ public class ISocialRepoImpl implements ISocialGateway {
     }
 
     @Override
+    public void saveUser(Long userId) {
+        userRepository.save(new UserGraphEntity(userId));
+    }
+
+    @Override
     public void addFriend(Long friendId, Long userId) {
         UserGraphEntity user = userRepository.findById(userId).orElseThrow(EntityNotFoundException::new);
         UserGraphEntity friend = userRepository.findById(friendId).orElseThrow(EntityNotFoundException::new);

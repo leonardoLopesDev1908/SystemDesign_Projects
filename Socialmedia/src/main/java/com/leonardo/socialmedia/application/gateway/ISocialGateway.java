@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Set;
 
 public interface ISocialGateway {
+    void saveUser(Long userId);
     void addFriend(Long friendId, Long userId);
     void addPost(Long postId, Long userId);
     List<Long> getFriendsFirstKind(Long userId);
