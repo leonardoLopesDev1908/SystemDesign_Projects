@@ -28,4 +28,7 @@ public class SocialMediaConfig {
 
     @Bean
     SaveUserUC saveUserUC(IUserGateway gateway, ISocialGateway socialGateway) { return new SaveUserUC(gateway, socialGateway); }
+
+    @Bean
+    UploadImageUC uploadImageUC(IUserGateway gateway) { return new UploadImageUC(gateway); }
 }

@@ -18,4 +18,7 @@ public class UserJpaEntity {
 
     @Column
     private String username;
+
+    @Column
+    private String profilePicUrl;
 }
