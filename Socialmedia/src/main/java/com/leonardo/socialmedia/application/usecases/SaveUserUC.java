@@ -15,9 +15,9 @@ public class SaveUserUC {
 
     public User execute(User user){
         User savedUser = gateway.save(user);
-        if(savedUser != null) {
-            socialGateway.saveUser(user.getId());
-        }
+//        if(savedUser != null) {
+//            socialGateway.saveUser(savedUser.getId());
+//        }
         return savedUser;
     }
 }

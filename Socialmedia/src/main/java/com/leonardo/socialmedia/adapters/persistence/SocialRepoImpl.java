@@ -14,14 +14,14 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 @Repository
-public class ISocialRepoImpl implements ISocialGateway {
+public class SocialRepoImpl implements ISocialGateway {
     private IPostRepoNeo4j postRepository;
     private IUserRepoNeo4j userRepository;
 
     private UserMapper userMapper;
     private PostMapper postMapper;
 
-    public ISocialRepoImpl(IPostRepoNeo4j postRepository, IUserRepoNeo4j userRepository,
+    public SocialRepoImpl(IPostRepoNeo4j postRepository, IUserRepoNeo4j userRepository,
                            UserMapper userMapper, PostMapper postMapper) {
         this.postRepository = postRepository;
         this.userRepository = userRepository;
@@ -31,7 +31,9 @@ public class ISocialRepoImpl implements ISocialGateway {
 
     @Override
     public void saveUser(Long userId) {
-        userRepository.save(new UserGraphEntity(userId));
+        System.out.println("user on socialgraphrepo: " + userId);
+        UserGraphEntity saved = userRepository.save(new UserGraphEntity(userId));
+        System.out.println("SAVED USER ID: " + saved.getId());
     }
 
     @Override

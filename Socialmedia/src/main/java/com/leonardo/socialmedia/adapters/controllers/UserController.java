@@ -59,7 +59,7 @@ public class UserController {
 
     @PostMapping("/me/{username}/profile-pic")
     public ResponseEntity<UserResponseDTO> uploadPicture(
-            @RequestParam("file") MultipartFile file,
+            @RequestBody MultipartFile file,
             @PathVariable("username") String username) throws IOException  {
         UserResponseDTO userResponseDTO = mapper.domainToDto(uploadImageUC.execute(
                 username,

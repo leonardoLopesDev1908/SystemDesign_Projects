@@ -6,27 +6,36 @@ import com.leonardo.socialmedia.application.gateway.MediaContent;
 import com.leonardo.socialmedia.domain.models.User;
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.transaction.Transactional;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Repository;
 import org.springframework.web.multipart.MultipartFile;
+import software.amazon.awssdk.core.sync.RequestBody;
+import software.amazon.awssdk.services.s3.S3Client;
+import software.amazon.awssdk.services.s3.model.PutObjectRequest;
 
 @Repository
 public class UserRepoJpaImpl implements IUserGateway {
 
-    //private final S3Client s3Client;
+    @Value("${spring.aws.bucket_name}")
+    String bucketName;
+
+    private final S3Client s3Client;
     private final IUserRepoJpa jpaRepository;
 
     private final UserMapper mapper;
 
     public UserRepoJpaImpl(IUserRepoJpa jpaRepository, UserMapper mapper,
-                           IUserRepoNeo4j neo4jRepository) {
+                           IUserRepoNeo4j neo4jRepository, S3Client s3Client) {
         this.jpaRepository = jpaRepository;
         this.mapper = mapper;
+        this.s3Client = s3Client;
     }
 
     @Override
     public User save(User newUser) {
-        return mapper.toDomain(jpaRepository.save(mapper.fromDomain(newUser)));
+        User saved = mapper.toDomain(jpaRepository.save(mapper.fromDomain(newUser)));
+        return saved;
     }
 
     @Override
@@ -43,6 +52,13 @@ public class UserRepoJpaImpl implements IUserGateway {
         UserJpaEntity user = jpaRepository.findByUsername(username);
 
         String url = buildKey(user.getId(), file.filename());
+
+        PutObjectRequest s3Request = PutObjectRequest.builder()
+                .bucket(bucketName)
+                .key(url)
+                .build();
+
+        s3Client.putObject(s3Request, RequestBody.fromBytes(file.bytes()));
 
         user.setProfilePicUrl(url);
         jpaRepository.save(user);
