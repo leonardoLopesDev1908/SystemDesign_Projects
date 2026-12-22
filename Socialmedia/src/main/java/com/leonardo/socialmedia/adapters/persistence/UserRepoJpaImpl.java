@@ -17,19 +17,19 @@ import software.amazon.awssdk.services.s3.model.PutObjectRequest;
 @Repository
 public class UserRepoJpaImpl implements IUserGateway {
 
-    @Value("${spring.aws.bucket_name}")
-    String bucketName;
-
-    private final S3Client s3Client;
+//    @Value("${spring.aws.bucket_name}")
+//    String bucketName;
+//
+//    private final S3Client s3Client;
     private final IUserRepoJpa jpaRepository;
 
     private final UserMapper mapper;
 
     public UserRepoJpaImpl(IUserRepoJpa jpaRepository, UserMapper mapper,
-                           IUserRepoNeo4j neo4jRepository, S3Client s3Client) {
+                           IUserRepoNeo4j neo4jRepository) {
         this.jpaRepository = jpaRepository;
         this.mapper = mapper;
-        this.s3Client = s3Client;
+        //this.s3Client = s3Client;
     }
 
     @Override
@@ -39,7 +39,7 @@ public class UserRepoJpaImpl implements IUserGateway {
     }
 
     @Override
-    @Cacheable(value = "psql:user:first", key = "#userId", cacheManager = "psqlCacheManager")
+    @Cacheable(value = "psql:user:first", key = "#id", cacheManager = "psqlCacheManager")
     public User getById(Long id) {
         return mapper.toDomain(jpaRepository.findById(id).orElseThrow(EntityNotFoundException::new));
     }
@@ -52,13 +52,13 @@ public class UserRepoJpaImpl implements IUserGateway {
         UserJpaEntity user = jpaRepository.findByUsername(username);
 
         String url = buildKey(user.getId(), file.filename());
-
-        PutObjectRequest s3Request = PutObjectRequest.builder()
-                .bucket(bucketName)
-                .key(url)
-                .build();
-
-        s3Client.putObject(s3Request, RequestBody.fromBytes(file.bytes()));
+//
+//        PutObjectRequest s3Request = PutObjectRequest.builder()
+//                .bucket(bucketName)
+//                .key(url)
+//                .build();
+//
+//        s3Client.putObject(s3Request, RequestBody.fromBytes(file.bytes()));
 
         user.setProfilePicUrl(url);
         jpaRepository.save(user);

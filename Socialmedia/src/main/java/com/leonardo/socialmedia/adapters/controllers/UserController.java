@@ -5,10 +5,8 @@ import com.leonardo.socialmedia.adapters.gateways.UserMapper;
 import com.leonardo.socialmedia.adapters.gateways.UserRequestDTO;
 import com.leonardo.socialmedia.adapters.gateways.UserResponseDTO;
 import com.leonardo.socialmedia.application.gateway.MediaContent;
-import com.leonardo.socialmedia.application.usecases.AddFriendUC;
-import com.leonardo.socialmedia.application.usecases.GetFriendsUC;
-import com.leonardo.socialmedia.application.usecases.SaveUserUC;
-import com.leonardo.socialmedia.application.usecases.UploadImageUC;
+import com.leonardo.socialmedia.application.usecases.*;
+import org.apache.coyote.Response;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -25,16 +23,25 @@ public class UserController {
     private final SaveUserUC toSaveUserUC;
     private final GetFriendsUC getFriendsUC;
     private final UploadImageUC uploadImageUC;
+    private final GetUserUC getUserUC;
 
     private final UserMapper mapper;
 
     public UserController(SaveUserUC toSaveUserUC, AddFriendUC addFriendUC,
-                          GetFriendsUC getFriendsUC, UploadImageUC uploadImageUC, UserMapper mapper) {
+                          GetFriendsUC getFriendsUC, UploadImageUC uploadImageUC, UserMapper mapper,
+                          GetUserUC getUserUC) {
         this.toSaveUserUC = toSaveUserUC;
         this.addFriendUC = addFriendUC;
         this.getFriendsUC = getFriendsUC;
         this.uploadImageUC = uploadImageUC;
         this.mapper = mapper;
+        this.getUserUC = getUserUC;
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<UserResponseDTO> getUser(@PathVariable Long id){
+        UserResponseDTO response = mapper.domainToDto(getUserUC.execute(id));
+        return ResponseEntity.ok(response);
     }
 
     @PostMapping

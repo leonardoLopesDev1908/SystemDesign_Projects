@@ -31,4 +31,7 @@ public class SocialMediaConfig {
 
     @Bean
     UploadImageUC uploadImageUC(IUserGateway gateway) { return new UploadImageUC(gateway); }
+
+    @Bean
+    GetUserUC getUserUC(IUserGateway gateway) { return new GetUserUC(gateway); }
 }

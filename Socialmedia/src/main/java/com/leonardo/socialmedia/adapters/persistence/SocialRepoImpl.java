@@ -56,7 +56,7 @@ public class SocialRepoImpl implements ISocialGateway {
     }
 
     @Override
-    @Cacheable(value = "neo4j:friends:first", key = "#userId", cacheManager = "neo4jCacheManager")
+    @Cacheable(value = "ids", key = "#userId", cacheManager = "psqlCacheManager")
     public List<Long> getFriendsFirstKind(Long userId) {
         UserGraphEntity user = userRepository.findById(userId).orElseThrow(EntityNotFoundException::new);
 
@@ -66,7 +66,7 @@ public class SocialRepoImpl implements ISocialGateway {
     }
 
     @Override
-    @Cacheable(value = "neo4j:friends:second", key = "#userId", cacheManager = "neo4jCacheManager")
+    @Cacheable(value = "ids", key = "#userId", cacheManager = "psqlCacheManager")
     public Set<Long> getFriendsSecondsKind(Long userId) {
         UserGraphEntity user = userRepository.findById(userId).orElseThrow(EntityNotFoundException::new);
 
@@ -79,7 +79,7 @@ public class SocialRepoImpl implements ISocialGateway {
     }
 
     @Override
-    @Cacheable(value = "neo4j:friends:third", key = "#userId", cacheManager = "neo4jCacheManager")
+    @Cacheable(value = "ids", key = "#userId", cacheManager = "psqlCacheManager")
     public Set<Long> getFriendsThirdPlusKind(Long userId) {
         UserGraphEntity user = userRepository.findById(userId).orElseThrow(EntityNotFoundException::new);
 

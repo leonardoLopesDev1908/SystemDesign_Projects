@@ -87,17 +87,18 @@ services:
     volumes:
       - cache-psql:/data
 
-  neo4j-redis:
-    container_name: graph_cache
-    image: redis:latest
-
-    environment:
-      REDIS_ARGS: "--requirepass ${REDIS_PASSWORD} --appendonly yes"
-
-    ports:
-      - "6380:6379"
-    volumes:
-      - cache-graph:/data
+# Two caches approach was discarded for simplicity
+#  neo4j-redis:
+#    container_name: graph_cache
+#    image: redis:latest
+#
+#    environment:
+#      REDIS_ARGS: "--requirepass ${REDIS_PASSWORD} --appendonly yes"
+#
+#    ports:
+#      - "6380:6379"
+#    volumes:
+#      - cache-graph:/data
 
 #https://redis.io/tutorials/operate/orchestration/docker/
 
@@ -112,4 +113,4 @@ volumes:
   neo4j_plugins:
 
   cache-psql:
-  cache-graph:
+  #cache-graph:

@@ -17,9 +17,9 @@ public class PostUC {
 
     public Post execute(Post post) {
         Post savedPost = gateway.post(post);
-        if(savedPost != null) {
-            socialGateway.addPost(savedPost.getId(), post.getUserId());
-        }
+//        if(savedPost != null) {
+//            socialGateway.addPost(savedPost.getId(), post.getUserId());
+//        }
         return savedPost;
     }
 }

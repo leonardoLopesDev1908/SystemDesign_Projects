@@ -17,6 +17,7 @@ spring:
     properties:
       hibernate:
         format_sql: true
+        show_sql: true
 
   neo4j:
     uri: bolt://localhost:7687
