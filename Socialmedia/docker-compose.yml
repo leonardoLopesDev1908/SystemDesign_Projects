@@ -1,4 +1,21 @@
 services:
+  backend:
+    container_name: social_media
+
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    ports:
+      - "8080:8080"
+
+    env_file:
+      - .env
+
+    depends_on:
+      - pg-primary
+      - neo4j
+      - redis
 
   pg-primary:
     container_name: social_media_db
@@ -75,7 +92,7 @@ services:
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider localhost:7474 || exit 1"]
 
-  psql-redis:
+  redis:
     container_name: psql_cache
     image: redis:latest
 
@@ -85,7 +102,7 @@ services:
     ports:
       - "6379:6379"
     volumes:
-      - cache-psql:/data
+      - redis_cache:/data
 
 # Two caches approach was discarded for simplicity
 #  neo4j-redis:
@@ -112,5 +129,5 @@ volumes:
   neo4j_conf:
   neo4j_plugins:
 
-  cache-psql:
+  redis_cache:
   #cache-graph:
